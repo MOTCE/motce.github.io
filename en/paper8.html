@@ -1,4 +1,33 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>An evaluation of a high-level synthesis approach to the FPGA-based sub-microsecond real-time simulation of power converters · MOTCE</title><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 publications"><a class="skip" href="#main">Skip to content</a>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>An evaluation of a high-level synthesis approach to the FPGA-based sub-microsecond real-time simulation of power converters · MOTCE</title><script data-assets="../assets/">// Le même tirage alimente le favicon et le bandeau de cet onglet.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+const icon = document.createElement('link')
+icon.rel = 'icon'
+icon.type = 'image/png'
+icon.sizes = '64x64'
+icon.href = cube + '.png'
+document.head.append(icon)
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><noscript><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"></noscript><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 publications"><a class="skip" href="#main">Skip to content</a>
 <header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a><span>Preview</span></div></div>
 <div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Home</a><a  href="research.html">Research</a><a  href="people.html">People</a><a aria-current="page" href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="fr" href="../fr/paper8.html">FR</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
 <main id="main"><div class="lead"><div class="wrap"><small><a class="" href="publications.html">← Publications</a> &nbsp; / &nbsp; 2018</small><h1><span lang="en">An evaluation of a high-level synthesis approach to the FPGA-based sub-microsecond real-time simulation of power converters</span></h1><p>Federico Montano, Tarek Ould-Bachir, Jean Pierre David</p></div></div><div class="wrap split"><section><h2>Reference</h2><p>Article · 2018<br><em>IEEE Transactions on Industrial Electronics</em>, 65, 1, 636-644</p><a class="more" href="https://doi.org/10.1109/tie.2017.2716880">10.1109/tie.2017.2716880 <span aria-hidden="true">↗</span></a><p>Modeling and simulation</p><details><summary>Cite in BibTeX</summary><pre>@article{gs-umqufdRvDiIC,

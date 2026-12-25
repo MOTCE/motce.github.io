@@ -92,25 +92,10 @@ $('explore').onclick=()=>{
 }
 document.onkeydown=e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}}
 
-function motceCube() {
-  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
-  const standard = 'D-poly'
-  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
-  const rare = colors.map(color => 'C-'+color)
-  const key = 'motce.c1.cube.v1'
-  try {
-    const saved = sessionStorage.getItem(key)
-    if ([standard,...alternatives,...rare].includes(saved)) return saved
-  } catch {}
-  const roll = Math.random()
-  const pick = list => list[Math.floor(Math.random()*list.length)]
-  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
-  try { sessionStorage.setItem(key,id) } catch {}
-  return id
-}
-
 const brandCube = document.querySelector('.cube-brand img')
-if (brandCube) brandCube.src = '../assets/cube-' + motceCube() + '.svg'
+if (brandCube && document.documentElement.dataset.cube) {
+  brandCube.src = document.documentElement.dataset.cube
+}
 
 const featured = document.querySelector('#featured')
 if (featured) {

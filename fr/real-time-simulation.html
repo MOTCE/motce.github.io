@@ -1,4 +1,33 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Simulation temps réel · MOTCE</title><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 publications"><a class="skip" href="#main">Aller au contenu</a>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Simulation temps réel · MOTCE</title><script data-assets="../assets/">// Le même tirage alimente le favicon et le bandeau de cet onglet.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+const icon = document.createElement('link')
+icon.rel = 'icon'
+icon.type = 'image/png'
+icon.sizes = '64x64'
+icon.href = cube + '.png'
+document.head.append(icon)
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><noscript><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"></noscript><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 publications"><a class="skip" href="#main">Aller au contenu</a>
 <header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a><span>Version préliminaire</span></div></div>
 <div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Accueil</a><a  href="research.html">Recherche</a><a  href="people.html">Équipe</a><a aria-current="page" href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="en" href="../en/real-time-simulation.html">EN</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
 <main id="main"><div class="lead"><div class="wrap"><small><a class="" href="collections.html">← Collections</a> · Tarek Ould-Bachir</small><h1>Simulation temps réel</h1><p>Sélection provisoire autour de la simulation et des systèmes électriques.</p><a class="solo" href="?standalone=1">Lecture autonome ↗</a></div></div><div class="sub"><div class="wrap"><a class="" href="publications.html">Catalogue du laboratoire</a><a class="" href="collections.html">Collections</a><a class="" href="tarek.html">Tarek Ould-Bachir</a><a class="" href="library.html">Bibliothèque personnelle</a></div></div><div class="wrap library"><form><label class="search">Recherche<input type="search" name="q" placeholder="Titre, auteur, DOI…"></label>
