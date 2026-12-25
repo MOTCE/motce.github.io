@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><title>MOTCE · Polytechnique Montréal</title><script data-assets="assets/">// Le même tirage alimente le favicon et le bandeau de cet onglet.
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>MOTCE · Polytechnique Montréal</title><link rel="icon" type="image/png" sizes="64x64" href="assets/cube-D-poly.png"><script data-assets="assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
 (() => {
 function motceCube() {
   const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
@@ -19,12 +19,6 @@ function motceCube() {
 
 const assets = document.currentScript.dataset.assets
 const cube = assets + 'cube-' + motceCube()
-const icon = document.createElement('link')
-icon.rel = 'icon'
-icon.type = 'image/png'
-icon.sizes = '64x64'
-icon.href = cube + '.png'
-document.head.append(icon)
 document.documentElement.dataset.cube = cube + '.svg'
 })()
-</script><noscript><link rel="icon" type="image/png" sizes="64x64" href="assets/cube-D-poly.png"></noscript><meta http-equiv="refresh" content="0;url=fr/"><a href="fr/">MOTCE · Français</a> · <a href="en/">English</a></html>
+</script><meta http-equiv="refresh" content="0;url=fr/"><a href="fr/">MOTCE · Français</a> · <a href="en/">English</a></html>
