@@ -111,3 +111,12 @@ function motceCube() {
 
 const brandCube = document.querySelector('.cube-brand img')
 if (brandCube) brandCube.src = '../assets/cube-' + motceCube() + '.svg'
+
+const featured = document.querySelector('#featured')
+if (featured) {
+  const choices = featured.content.children
+  if (choices.length) {
+    const pick = Math.floor(Math.random() * choices.length)
+    document.querySelector('.focus .feature').replaceWith(choices[pick].cloneNode(true))
+  }
+}
