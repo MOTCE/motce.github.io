@@ -105,3 +105,27 @@ if (featured) {
     document.querySelector('.focus .feature').replaceWith(choices[pick].cloneNode(true))
   }
 }
+if($('explore')){
+ const controls=$('explore'),catalogue=controls.parentElement
+ const entries=[...catalogue.querySelectorAll('.entry')]
+ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ const search=controls.querySelector('input'),axis=controls.querySelector('select')
+ const filter=()=>{
+   const words=normalize(search.value).trim().split(/\s+/)
+   for(const item of entries){
+     const text=normalize(item.textContent+' '+item.dataset.search)
+     item.hidden=(!!axis.value && item.dataset.axis!==axis.value)||words.some(w=>!text.includes(w))
+   }
+   const more=catalogue.querySelector('section')
+   if(more)more.hidden=!more.querySelector('.entry:not([hidden])')
+   catalogue.querySelector('[role=status]').hidden=entries.some(item=>!item.hidden)
+ }
+ controls.hidden=false
+ search.oninput=axis.onchange=filter
+ window.addEventListener('pageshow',filter)
+ const old=location.hash.slice(1)
+ for(const item of entries){
+   if(old===item.dataset.legacy)location.replace(item.querySelector('a').href)
+   if(old==='theses-'+item.dataset.legacy && item.querySelector('[href$="-theses.html"]'))location.replace(item.querySelector('[href$="-theses.html"]').href)
+ }
+}

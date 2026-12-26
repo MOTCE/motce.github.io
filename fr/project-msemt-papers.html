@@ -1,0 +1,41 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MSEMT · Articles (6) · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 projects"><a class="skip" href="#main">Aller au contenu</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Accueil</a><a  href="research.html">Recherche</a><a aria-current="page" href="projects.html">Projets</a><a  href="people.html">Équipe</a><a  href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="en" href="../en/project-msemt-papers.html">EN</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="wrap dossier" style="--tone:#25B34B">
+     <a class="return" href="projects.html">← Projets</a><small>03 · Modélisation et simulation</small><h1>MSEMT</h1>
+     <div class="chapters"><a href="project-msemt.html" >Présentation</a><a href="project-msemt-papers.html" aria-current="page">Articles (6)</a><a href="project-msemt-theses.html" >Thèses et mémoires (1)</a></div>
+     <div class="reading"><section><div class="project-list"><h2>Articles</h2><a href="paper19.html"><b>2021</b> <span lang="en">MSEMT: An advanced Modelica library for power system electromagnetic transient studies&nbsp;→</span></a><a href="paper67.html"><b>2022</b> <span lang="en">Acceleration of electromagnetic transient simulations in Modelica using spatial data locality&nbsp;→</span></a><a href="paper51.html"><b>2022</b> <span lang="en">Electromagnetic transient modeling of power electronics in Modelica, accuracy and performance assessment&nbsp;→</span></a><a href="paper45.html"><b>2021</b> <span lang="en">Electromagnetic transient simulation of large power networks with Modelica&nbsp;→</span></a><a href="paper22.html"><b>2021</b> <span lang="en">Modelica-based simulation of electromagnetic transients using Dynaωo: Current status and perspectives&nbsp;→</span></a><a href="paper24.html"><b>2020</b> <span lang="en">Simulation of electromagnetic transients with Modelica, accuracy and performance assessment for transmission line models&nbsp;→</span></a></div></section><aside>
+     <h3>Collaboration universitaire</h3><p><strong>Jean Mahseredjian</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/mahseredjian-jean" aria-label="Fiche · Jean Mahseredjian">Fiche ↗</a> <a href="https://ca.linkedin.com/in/jean-mahseredjian-5a161486" aria-label="LinkedIn · Jean Mahseredjian">LinkedIn ↗</a>
+   <a href="paper19.html" aria-label="MSEMT: An advanced Modelica library for power system electromagnetic transient studies">Article commun →</a></p>
+     <h3>Partenariat industriel actuel</h3><p><strong>Alireza Masoom</strong><br>Chercheur · Hydro-Québec<br>
+    
+   <a href="paper19.html" aria-label="MSEMT: An advanced Modelica library for power system electromagnetic transient studies">Article commun →</a></p>
+     <h3>Coauteurs industriels</h3><p><strong>Adrien Guironnet</strong><br>RTE · France<br>
+    
+   <a href="paper24.html" aria-label="Simulation of electromagnetic transients with Modelica, accuracy and performance assessment for transmission line models">Article commun →</a></p><p><strong>Ni Ding</strong><br>RTE · France<br>
+    <a href="https://fr.linkedin.com/in/ni-ding-27a06546/en" aria-label="LinkedIn · Ni Ding">LinkedIn ↗</a>
+   <a href="paper24.html" aria-label="Simulation of electromagnetic transients with Modelica, accuracy and performance assessment for transmission line models">Article commun →</a></p></aside></div></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Département de génie informatique et de génie logiciel</div><a class="" href="contact.html">Rejoindre le laboratoire <span aria-hidden="true">→</span></a></div></footer></body></html>

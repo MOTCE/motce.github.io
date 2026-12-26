@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projects · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 projects"><a class="skip" href="#main">Skip to content</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Home</a><a  href="research.html">Research</a><a aria-current="page" href="projects.html">Projects</a><a  href="people.html">People</a><a  href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="fr" href="../fr/projects.html">FR</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="wrap catalogue"><h1>Projects</h1>
+ <div id="explore" hidden><input type="search" aria-label="Search" placeholder="Project, keyword, author…">
+ <select aria-label="Research area"><option value="">All areas</option>
+ <option value="2">Computing architectures</option><option value="3">Modeling and simulation</option><option value="4">Applications and intelligence</option></select></div>
+ <div class="shelf"><article class="entry" style="--tone:#F15A22" data-axis="2" data-search="How can a P4 program describing network packet processing be translated into a register-transfer level (RTL) design for an FPGA? P4THLS automates this translation using high-level synthesis (HLS). Its stateful extension retains information across packets for telemetry and flow control. The work also covers packet parsing and deparsing, as well as content-addressable lookups with HLSCAM. P4THLS: A templated HLS framework to automate efficient mapping of P4 data-plane applications to FPGAs Mostafa Abbasmollaei Tarek Ould-Bachir Yvon Savaria A Stateful Extension to P4THLS for Advanced Telemetry and Flow Control Mostafa Abbasmollaei Tarek Ould-Bachir Yvon Savaria HLSCAM: Fine-Tuned HLS-Based Content Addressable Memory Implementation for Packet Processing on FPGA Mostafa Abbasmollaei Tarek Ould-Bachir Yvon Savaria Templated and Overlay HW/SW Co-Optimization for Crossbar-Free P4 Deparser FPGA Architectures Parisa Mashreghi-Moghadam Tarek Ould-Bachir Yvon Savaria PrismParser: A Framework for Implementing Efficient P4-Programmable Packet Parsers on FPGA Parisa Mashreghi-Moghadam Tarek Ould-Bachir Yvon Savaria Normal and resilient mode FPGA-based access gateway function through P4-generated RTL Mostafa Abbasmollaei Tarek Ould-Bachir Yvon Savaria An area-efficient memory-based architecture for P4-programmable streaming parsers in FPGAs Parisa Mashreghi-Moghadam Tarek Ould-Bachir Yvon Savaria A templated VHDL architecture for terabit/s P4-programmable FPGA-based packet parsing Parisa Mashreghi-Moghadam Tarek Ould-Bachir Yvon Savaria Mostafa Abbasmollaei Parisa Mashreghi-Moghadam Florent Jean Xavier Allard Mohammed-Ayoub Elharti El Mehdi Makhroute" data-legacy="P4-to-RTL">
+    <a href="project-p4-to-rtl.html"><small>02 · Computing architectures</small><h2>P4 to RTL <span aria-hidden="true">↗</span></h2><p>From a P4 program to an FPGA circuit</p></a>
+    <div class="shortcuts"><a href="project-p4-to-rtl-papers.html">Papers (8)</a><a href="project-p4-to-rtl-theses.html">Theses and dissertations (5)</a></div></article><article class="entry" style="--tone:#25B34B" data-axis="3" data-search="How can we model rapid changes in voltage and current across a power grid? The MSEMT library describes network components through equations in Modelica. The studies assess accuracy and computation time for transmission lines and power converters and explore ways to speed up simulation of large networks. MSEMT: An advanced Modelica library for power system electromagnetic transient studies Alireza Masoom Jean Mahseredjian Tarek Ould-Bachir Adrien Guironnet Acceleration of electromagnetic transient simulations in Modelica using spatial data locality A. Masoom T. Ould-Bachir J. Mahseredjian A. Guironnet Electromagnetic transient modeling of power electronics in Modelica, accuracy and performance assessment A. Masoom J. Gholinezhad T. Ould-Bachir J. Mahseredjian Electromagnetic transient simulation of large power networks with Modelica Alireza Masoom Jean Mahseredjian Tarek Ould-Bachir Adrien Guironnet Modelica-based simulation of electromagnetic transients using Dynaωo: Current status and perspectives A. Masoom A. Guironnet A.A. Zeghaida T. Ould-Bachir J. Mahseredjian Simulation of electromagnetic transients with Modelica, accuracy and performance assessment for transmission line models Alireza Masoom Tarek Ould-Bachir Jean Mahseredjian Adrien Guironnet Ni Ding Alireza Masoom Hydro-Québec RTE · France RTE · France" data-legacy="MSEMT">
+    <a href="project-msemt.html"><small>03 · Modeling and simulation</small><h2>MSEMT <span aria-hidden="true">↗</span></h2><p>Electromagnetic transient simulation with Modelica</p></a>
+    <div class="shortcuts"><a href="project-msemt-papers.html">Papers (6)</a><a href="project-msemt-theses.html">Theses and dissertations (1)</a></div></article></div>
+ <section><h2>Published research</h2><div class="shelf compact"><article class="entry" style="--tone:#25B34B" data-axis="3" data-search="How can a simulator represent a switching event between two time steps? A buck converter provides a case study for interpolating PWM signals on an FPGA. Inter-step PWM interpolation for real-time FPGA simulation: a 1 MHz buck converter case study Kevin Garnier Nader El Zarif Mostafa Amer Tarek Ould-Bachir Yvon Savaria Methods for the accurate real-time simulation of high-frequency power converters Hossein Chalangar Tarek Ould-Bachir Keyhan Sheshyekani Jean Mahseredjian" data-legacy="PWM">
+    <a href="project-pwm.html"><small>03 · Modeling and simulation</small><h2>PWM <span aria-hidden="true">↗</span></h2><p>Real-time simulation of a 1 MHz converter</p></a>
+    </article><article class="entry" style="--tone:#F15A22" data-axis="2" data-search="Content-addressable memory finds an entry by its contents. HLSCAM explores how to build such memories with high-level synthesis for network packet processing. HLSCAM: Fine-Tuned HLS-Based Content Addressable Memory Implementation for Packet Processing on FPGA Mostafa Abbasmollaei Tarek Ould-Bachir Yvon Savaria" data-legacy="HLSCAM">
+    <a href="project-hlscam.html"><small>02 · Computing architectures</small><h2>HLSCAM <span aria-hidden="true">↗</span></h2><p>Content-addressable search on FPGAs</p></a>
+    </article><article class="entry" style="--tone:#00BDF2" data-axis="4" data-search="FPGA connections form a graph. This work explores graph neural networks as a means of identifying the chip’s routing resources. Reverse Engineering FPGA Routing Resources with Graph Neural Networks Alexandre Proulx Tarek Ould-Bachir Nora Boulahia-Cuppens Frédéric Cuppens" data-legacy="GNN">
+    <a href="project-gnn.html"><small>04 · Applications and intelligence</small><h2>GNN <span aria-hidden="true">↗</span></h2><p>Reverse engineering FPGA routing</p></a>
+    </article></div></section>
+ <p role="status" hidden>No results. Change the search or research area.</p></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Department of Computer Engineering and Software Engineering</div><a class="" href="contact.html">Join us <span aria-hidden="true">→</span></a></div></footer></body></html>
