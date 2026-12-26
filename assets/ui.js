@@ -107,6 +107,17 @@ if (featured) {
 }
 if($('explore')){
  const controls=$('explore'),catalogue=controls.parentElement
+ // Mélange de Fisher-Yates une fois par chargement, avant tout filtrage.
+ const shelf=catalogue.querySelector(':scope > .shelf')
+ const projects=[...shelf.children]
+ for(let i=projects.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1))
+   const item=projects[i]
+   projects[i]=projects[j]
+   projects[j]=item
+ }
+ shelf.append(...projects)
+ if(projects.length>1 && $('order-note')) $('order-note').hidden=false
  const entries=[...catalogue.querySelectorAll('.entry')]
  const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  const search=controls.querySelector('input'),axis=controls.querySelector('select')

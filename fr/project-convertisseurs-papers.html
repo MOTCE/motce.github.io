@@ -1,0 +1,53 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Convertisseurs · Articles (20) · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 projects"><a class="skip" href="#main">Aller au contenu</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Accueil</a><a  href="research.html">Recherche</a><a aria-current="page" href="projects.html">Projets</a><a  href="people.html">Équipe</a><a  href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="en" href="../en/project-convertisseurs-papers.html">EN</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="wrap dossier" style="--tone:#25B34B">
+     <a class="return" href="projects.html">← Projets</a><small>03 · Modélisation et simulation</small><h1>Convertisseurs</h1>
+     <div class="chapters"><a href="project-convertisseurs.html" >Présentation</a><a href="project-convertisseurs-papers.html" aria-current="page">Articles (20)</a><a href="project-convertisseurs-theses.html" >Thèses et mémoires (5)</a></div>
+     <div class="reading"><section><div class="project-list"><h2>Articles</h2><a href="paper69.html"><b>2026</b> <span lang="en">Inter-step PWM interpolation for real-time FPGA simulation: a 1 MHz buck converter case study&nbsp;→</span></a><a href="paper49.html"><b>2026</b> <span lang="en">FPGA-based simulation of grid-tied converters using frequency-dependent network equivalent&nbsp;→</span></a><a href="paper56.html"><b>2025</b> <span lang="en">Accurate Real-Time Simulation of CLLLC Converters on FPGA: A Study of Sampling Resolution and Beating Effect&nbsp;→</span></a><a href="paper76.html"><b>2025</b> <span lang="en">FPGA-based Simulation of Grid-tied Converters Using FDNE&nbsp;→</span></a><a href="paper78.html"><b>2024</b> <span lang="en">DMM-ESH technique for real-time simulation of three-level NPC dual active bridge converter&nbsp;→</span></a><a href="paper35.html"><b>2022</b> <span lang="en">Real-time simulation of a neutral point clamped dual active bridge converter&nbsp;→</span></a><a href="paper3.html"><b>2022</b> <span lang="en">Real-Time Simulation of a Fast Charger Using a Low-Cost FPGA Platform&nbsp;→</span></a><a href="paper11.html"><b>2021</b> <span lang="en">Methods for the accurate real-time simulation of high-frequency power converters&nbsp;→</span></a><a href="paper15.html"><b>2020</b> <span lang="en">A direct mapped method for accurate modeling and real-time simulation of high switching frequency resonant converters&nbsp;→</span></a><a href="paper0.html"><b>2020</b> <span lang="en">A Latency-Insensitive Design Approach to Programmable FPGA-Based Real-Time Simulators&nbsp;→</span></a><a href="paper8.html"><b>2018</b> <span lang="en">An evaluation of a high-level synthesis approach to the FPGA-based sub-microsecond real-time simulation of power converters&nbsp;→</span></a><a href="paper9.html"><b>2017</b> <span lang="en">CPU/FPGA-based real-time simulation of a two-terminal MMC-HVDC system&nbsp;→</span></a><a href="paper7.html"><b>2015</b> <span lang="en">A network tearing technique for FPGA-based real-time simulation of power converters&nbsp;→</span></a><a href="paper29.html"><b>2015</b> <span lang="en">FPGA-based real-time simulation of a PSIM model: An indirect matrix converter case study&nbsp;→</span></a><a href="paper5.html"><b>2013</b> <span lang="en">Real-time simulation of MMCs using CPU and FPGA&nbsp;→</span></a><a href="paper13.html"><b>2013</b> <span lang="en">A fully automated reconfigurable calculation engine dedicated to the real-time simulation of high switching frequency power electronic circuits&nbsp;→</span></a><a href="paper6.html"><b>2012</b> <span lang="en">A state-space modeling approach for the FPGA-based real-time simulation of high switching frequency power converters&nbsp;→</span></a><a href="paper27.html"><b>2011</b> <span lang="en">Floating-point engines for the FPGA-based real-time simulation of power electronic circuits&nbsp;→</span></a><a href="paper30.html"><b>2011</b> <span lang="en">Reconfigurable floating-point engines for the real-time simulation of PECs: A high-speed PMSM drive case study&nbsp;→</span></a><a href="paper21.html"><b>2010</b> <span lang="en">FPGA-based real-time simulation of state-space models using floating-point cores&nbsp;→</span></a></div></section><aside>
+     <h3>Collaboration universitaire</h3><p><strong>Yvon Savaria</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/savaria-yvon" aria-label="Fiche · Yvon Savaria">Fiche ↗</a> <a href="https://ca.linkedin.com/in/yvon-savaria-9701503b" aria-label="LinkedIn · Yvon Savaria">LinkedIn ↗</a>
+   <a href="paper69.html" aria-label="Inter-step PWM interpolation for real-time FPGA simulation: a 1 MHz buck converter case study">Article commun →</a></p><p><strong>Jean Pierre David</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/david-jean-pierre" aria-label="Fiche · Jean Pierre David">Fiche ↗</a> <a href="https://ca.linkedin.com/in/jean-pierre-david-00b13210" aria-label="LinkedIn · Jean Pierre David">LinkedIn ↗</a>
+   <a href="paper49.html" aria-label="FPGA-based simulation of grid-tied converters using frequency-dependent network equivalent">Article commun →</a></p><p><strong>Jean Mahseredjian</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/mahseredjian-jean" aria-label="Fiche · Jean Mahseredjian">Fiche ↗</a> <a href="https://ca.linkedin.com/in/jean-mahseredjian-5a161486" aria-label="LinkedIn · Jean Mahseredjian">LinkedIn ↗</a>
+   <a href="paper11.html" aria-label="Methods for the accurate real-time simulation of high-frequency power converters">Article commun →</a></p>
+     
+     <h3>Collaborations industrielles et technologiques</h3><p><strong>Alireza Masoom</strong><br>Chercheur · Hydro-Québec<br>
+    
+   <a href="paper49.html" aria-label="FPGA-based simulation of grid-tied converters using frequency-dependent network equivalent">Article commun →</a></p><p><strong>Jean Bélanger</strong><br>OPAL-RT<br>
+    <a href="https://ca.linkedin.com/in/jean-b%C3%A9langer-20461b72" aria-label="LinkedIn · Jean Bélanger">LinkedIn ↗</a>
+   <a href="paper29.html" aria-label="FPGA-based real-time simulation of a PSIM model: An indirect matrix converter case study">Article commun →</a></p><p><strong>Emmanuel Rutovic</strong><br>AESIM<br>
+    <a href="https://ca.linkedin.com/in/rutovic" aria-label="LinkedIn · Emmanuel Rutovic">LinkedIn ↗</a>
+   <a href="paper78.html" aria-label="DMM-ESH technique for real-time simulation of three-level NPC dual active bridge converter">Article commun →</a></p><p><strong>Téo Robert</strong><br>CEA · France<br>
+    <a href="https://fr.linkedin.com/in/teo-robert" aria-label="LinkedIn · Téo Robert">LinkedIn ↗</a>
+   <a href="paper56.html" aria-label="Accurate Real-Time Simulation of CLLLC Converters on FPGA: A Study of Sampling Resolution and Beating Effect">Article commun →</a></p><p><strong>Romain Monthéard</strong><br>CEA · France<br>
+    <a href="https://fr.linkedin.com/in/romainmontheard" aria-label="LinkedIn · Romain Monthéard">LinkedIn ↗</a>
+   <a href="paper56.html" aria-label="Accurate Real-Time Simulation of CLLLC Converters on FPGA: A Study of Sampling Resolution and Beating Effect">Article commun →</a></p><p><strong>Sébastien Dennetière</strong><br>RTE · France<br>
+    <a href="https://fr.linkedin.com/in/s%C3%A9bastien-denneti%C3%A8re-3608b725" aria-label="LinkedIn · Sébastien Dennetière">LinkedIn ↗</a>
+   <a href="paper9.html" aria-label="CPU/FPGA-based real-time simulation of a two-terminal MMC-HVDC system">Article commun →</a></p><p><strong>Hani Saad</strong><br>RTE · France<br>
+    <a href="https://fr.linkedin.com/in/hani-saad-ph-d-3730734" aria-label="LinkedIn · Hani Saad">LinkedIn ↗</a>
+   <a href="paper9.html" aria-label="CPU/FPGA-based real-time simulation of a two-terminal MMC-HVDC system">Article commun →</a></p></aside></div></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Département de génie informatique et de génie logiciel</div><a class="" href="contact.html">Rejoindre le laboratoire <span aria-hidden="true">→</span></a></div></footer></body></html>

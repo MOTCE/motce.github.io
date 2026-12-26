@@ -1,0 +1,35 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Avionique · Articles (1) · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 projects"><a class="skip" href="#main">Aller au contenu</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Accueil</a><a  href="research.html">Recherche</a><a aria-current="page" href="projects.html">Projets</a><a  href="people.html">Équipe</a><a  href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="en" href="../en/project-avionique-papers.html">EN</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="wrap dossier" style="--tone:#F15A22">
+     <a class="return" href="projects.html">← Projets</a><small>02 · Architectures de calcul</small><h1>Avionique</h1>
+     <div class="chapters"><a href="project-avionique.html" >Présentation</a><a href="project-avionique-papers.html" aria-current="page">Articles (1)</a></div>
+     <div class="reading"><section><div class="project-list"><h2>Articles</h2><a href="paper72.html"><b>2026</b> <span lang="en">Towards a Lightweight ARINC-653 Research Platform Based on a Nanokernel&nbsp;→</span></a></div></section><aside>
+     <h3>Collaboration universitaire</h3><p><strong>Felipe Gohring de Magalhaes</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/gohring-de-magalhaes-felipe" aria-label="Fiche · Felipe Gohring de Magalhaes">Fiche ↗</a> <a href="https://ca.linkedin.com/in/felipe-gm" aria-label="LinkedIn · Felipe Gohring de Magalhaes">LinkedIn ↗</a>
+   <a href="paper72.html" aria-label="Towards a Lightweight ARINC-653 Research Platform Based on a Nanokernel">Article commun →</a></p>
+     
+     </aside></div></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Département de génie informatique et de génie logiciel</div><a class="" href="contact.html">Rejoindre le laboratoire <span aria-hidden="true">→</span></a></div></footer></body></html>

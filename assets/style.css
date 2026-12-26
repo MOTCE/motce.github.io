@@ -235,3 +235,7 @@ h2.pt{margin:7px 0 10px;font-size:22px;line-height:1.22;letter-spacing:-.02em}
 @media(max-width:680px){.shelf{grid-template-columns:1fr}#explore:not([hidden]){flex-direction:column;gap:8px}.entry p{font-size:18px}.entry h2 span{font-size:24px}.chapters{font-size:14px;gap:0 15px}.catalogue,.dossier{padding-top:24px}}
 #explore select{width:min(40%,390px)}
 @media(max-width:680px){#explore select,#explore input{width:100%;flex:auto}}
+.research-topic{border-top:4px solid var(--tone);padding:26px 0 54px}
+.research-topic h2{max-width:35ch;margin:16px 0}
+.research-topic p{max-width:76ch;font-size:18px}
+.reading section>p+h3,.reading .project-list h2+h3,.reading .project-list p+h3{margin-top:32px}

@@ -1,0 +1,36 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Traçage · Présentation · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 projects"><a class="skip" href="#main">Aller au contenu</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Accueil</a><a  href="research.html">Recherche</a><a aria-current="page" href="projects.html">Projets</a><a  href="people.html">Équipe</a><a  href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="en" href="../en/project-tracage.html">EN</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="wrap dossier" style="--tone:#F15A22">
+     <a class="return" href="projects.html">← Projets</a><small>02 · Architectures de calcul · Partenariat avec Ciena Corporation</small><h1>Traçage</h1>
+     <div class="chapters"><a href="project-tracage.html" aria-current="page">Présentation</a><a href="project-tracage-papers.html" >Publications (1)</a><a href="project-tracage-theses.html" >Thèses et mémoires (1)</a></div>
+     <div class="reading"><section><h2>Observabilité et instrumentation des architectures de calcul hétérogènes</h2><p>Quand une application ralentit, comment savoir si elle attend un cœur du processeur, un transfert de données ou un calcul sur FPGA ? À MOTCE, nous étudions comment suivre une opération de bout en bout dans les systèmes embarqués qui combinent processeurs multicœurs, FPGA et accélérateurs spécialisés (ASIC). L’enjeu est de relier les événements logiciels aux signaux matériels sans perturber le comportement que l’on cherche à mesurer.</p><h3>Traçage unifié du matériel et du logiciel</h3><p>Dans son mémoire, Nicolas Deloumeau a développé un traceur FPGA généré en Chisel. Ses sondes configurables enregistrent les transactions AXI, les signaux numériques et les transitions des machines à états. Un pilote Linux recueille les événements transférés par DMA sur PCIe. Le format CTF permet d’examiner ces traces avec celles de LTTng dans Trace Compass.</p><h3>Synchronisation des horloges</h3><p>Une requête du processeur et sa prise en charge par le FPGA peuvent être horodatées par des horloges différentes. Nous étudions comment les ramener à une même échelle de temps, corriger la dérive des horloges et quantifier l’incertitude sur l’ordre des événements.</p><h3>Coût de l’instrumentation et passage à l’échelle</h3><p>Lors d’une rafale d’événements, les sondes peuvent produire des données plus vite que le système ne les transfère. Nous étudions comment le filtrage, la compression et l’adaptation de la collecte permettent de limiter les pertes, la bande passante et les ressources matérielles nécessaires à une observation prolongée.</p>
+   <h3>Piste de recherche</h3><p>Comment l’intelligence artificielle et l’optimisation pourraient-elles aider à choisir le nombre et l’emplacement des sondes ? Une piste consiste à adapter la collecte en cours d’exécution pour repérer une anomalie, puis à sélectionner les événements qui permettent d’en expliquer la cause.</p>
+   
+   </section><aside><h3>Projet de recherche</h3><p lang="en">Cross-Layer Tracing for Heterogeneous Embedded Systems</p><h3>Soutien à la recherche</h3><p>Mitacs Accélération</p><h3>Travaux en cours</h3><p>Deux étudiants poursuivent ces recherches à MOTCE.</p>
+     
+     
+     </aside></div></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Département de génie informatique et de génie logiciel</div><a class="" href="contact.html">Rejoindre le laboratoire <span aria-hidden="true">→</span></a></div></footer></body></html>

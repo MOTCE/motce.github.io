@@ -1,0 +1,43 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MMC · Présentation · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 projects"><a class="skip" href="#main">Aller au contenu</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Accueil</a><a  href="research.html">Recherche</a><a aria-current="page" href="projects.html">Projets</a><a  href="people.html">Équipe</a><a  href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="en" href="../en/project-mmc.html">EN</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="wrap dossier" style="--tone:#25B34B">
+     <a class="return" href="projects.html">← Projets</a><small>03 · Modélisation et simulation · Partenariat avec RTE</small><h1>MMC</h1>
+     <div class="chapters"><a href="project-mmc.html" aria-current="page">Présentation</a><a href="project-mmc-papers.html" >Publications (4)</a></div>
+     <div class="reading"><section><h2>Simulation en temps réel des convertisseurs modulaires multiniveaux sur FPGA</h2><p>Comment simuler une liaison à courant continu haute tension (HVDC) en temps réel lorsque chaque bras du convertisseur comporte des centaines de sous-modules ? En partenariat avec RTE, nous avons réparti les calculs entre un processeur et un FPGA. Le modèle permet de modifier le nombre de sous-modules par bras et les paramètres de chaque sous-module. Nous avons étudié une liaison à deux terminaux avec des convertisseurs comptant jusqu’à 501 niveaux.</p>
+   
+   </section><aside>
+     <h3>Collaboration universitaire</h3><p><strong>Jean Pierre David</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/david-jean-pierre" aria-label="Fiche · Jean Pierre David">Fiche ↗</a> <a href="https://ca.linkedin.com/in/jean-pierre-david-00b13210" aria-label="LinkedIn · Jean Pierre David">LinkedIn ↗</a>
+   <a href="paper26.html" aria-label="Simulation of transients for VSC‐HVDC transmission systems based on modular multilevel converters">Article commun →</a></p><p><strong>Jean Mahseredjian</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/mahseredjian-jean" aria-label="Fiche · Jean Mahseredjian">Fiche ↗</a> <a href="https://ca.linkedin.com/in/jean-mahseredjian-5a161486" aria-label="LinkedIn · Jean Mahseredjian">LinkedIn ↗</a>
+   <a href="paper9.html" aria-label="CPU/FPGA-based real-time simulation of a two-terminal MMC-HVDC system">Article commun →</a></p>
+     
+     <h3>Collaborations industrielles et technologiques</h3><p><strong>Sébastien Dennetière</strong><br>RTE · France<br>
+    <a href="https://fr.linkedin.com/in/s%C3%A9bastien-denneti%C3%A8re-3608b725" aria-label="LinkedIn · Sébastien Dennetière">LinkedIn ↗</a>
+   <a href="paper9.html" aria-label="CPU/FPGA-based real-time simulation of a two-terminal MMC-HVDC system">Article commun →</a></p><p><strong>Hani Saad</strong><br>RTE · France<br>
+    <a href="https://fr.linkedin.com/in/hani-saad-ph-d-3730734" aria-label="LinkedIn · Hani Saad">LinkedIn ↗</a>
+   <a href="paper9.html" aria-label="CPU/FPGA-based real-time simulation of a two-terminal MMC-HVDC system">Article commun →</a></p></aside></div></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Département de génie informatique et de génie logiciel</div><a class="" href="contact.html">Rejoindre le laboratoire <span aria-hidden="true">→</span></a></div></footer></body></html>

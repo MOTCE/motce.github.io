@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tracing · Overview · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 projects"><a class="skip" href="#main">Skip to content</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Home</a><a  href="research.html">Research</a><a aria-current="page" href="projects.html">Projects</a><a  href="people.html">People</a><a  href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="fr" href="../fr/project-tracage.html">FR</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="wrap dossier" style="--tone:#F15A22">
+     <a class="return" href="projects.html">← Projects</a><small>02 · Computing architectures · In partnership with Ciena Corporation</small><h1>Tracing</h1>
+     <div class="chapters"><a href="project-tracage.html" aria-current="page">Overview</a><a href="project-tracage-papers.html" >Publications (1)</a><a href="project-tracage-theses.html" >Theses and dissertations (1)</a></div>
+     <div class="reading"><section><h2>Observability and Instrumentation of Heterogeneous Computing Systems</h2><p>When an application slows down, is it waiting for a processor core, a data transfer or a computation on the FPGA? At MOTCE, we study how to follow an operation across embedded systems that combine multicore processors, FPGAs and specialized accelerators (ASICs). The challenge is to connect software events to hardware signals while minimizing the impact of tracing on the system under observation.</p><h3>Unified hardware and software tracing</h3><p>For his master’s thesis, Nicolas Deloumeau developed an FPGA tracer generated with Chisel. Configurable probes record AXI transactions, digital signals and state machine transitions. A Linux driver collects events transferred by DMA over PCIe. The Common Trace Format (CTF) makes it possible to examine these traces alongside LTTng traces in Trace Compass.</p><h3>Clock synchronization</h3><p>A processor request and the FPGA response may be timestamped by different clocks. We study how to align these events on a common timeline, compensate for clock drift and quantify uncertainty in the order of events.</p><h3>Instrumentation overhead and scalability</h3><p>During bursts, probes can generate events faster than the system can transfer them. We study how filtering, compression and adaptive collection can limit event loss, bandwidth use and hardware resource requirements during long observations.</p>
+   <h3>Research direction</h3><p>How might AI and optimization help determine how many probes to use and where to place them? One research direction is to adapt data collection at runtime to detect an anomaly, then select the events that help explain its cause.</p>
+   
+   </section><aside><h3>Research project</h3><p lang="en">Cross-Layer Tracing for Heterogeneous Embedded Systems</p><h3>Research support</h3><p>Mitacs Accelerate</p><h3>Ongoing work</h3><p>Two students are continuing this research at MOTCE.</p>
+     
+     
+     </aside></div></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Department of Computer Engineering and Software Engineering</div><a class="" href="contact.html">Join us <span aria-hidden="true">→</span></a></div></footer></body></html>
