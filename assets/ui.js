@@ -19,7 +19,7 @@ function refresh(){
  for(const el of order){
  const d=el.dataset,p=data.get(d.id),has=kind=>p.resources.some(r=>r.kind===kind)
  const attrs={...d,venue:p.venue,project:p.projects.join('|')||t('Non renseigné','Unspecified'),access:p.resources.some(x=>x.access==='open')?t('Libre accès','Open access'):t('Non renseigné','Unspecified'),prisme:has('object')?t('Disponible','Available'):t('Indisponible','Unavailable')}
- const match=Object.entries(f).every(([k,v])=>!v||k==='sort'||(k==='q'?norm([p.title,p.doi,p.venue,...p.authors,...p.keywords,d.topic].join(' ')).includes(norm(v.trim())):k==='from'?p.year>=+v:k==='to'?p.year&&p.year<=+v:attrs[k].split('|').includes(v)))
+ const match=Object.entries(f).every(([k,v])=>!v||k==='sort'||(k==='q'?norm([p.title,p.doi,p.venue,d.status,...p.authors,...p.keywords,d.topic].join(' ')).includes(norm(v.trim())):k==='from'?p.year>=+v:k==='to'?p.year&&p.year<=+v:attrs[k].split('|').includes(v)))
  el.hidden=only?!selected.has(p.id):!match
  if(!el.hidden)visible.push(p)
  el.querySelector('input').checked=selected.has(p.id)
@@ -105,7 +105,7 @@ if (featured) {
     document.querySelector('.focus .feature').replaceWith(choices[pick].cloneNode(true))
   }
 }
-if($('explore')){
+if(document.querySelector('.catalogue #explore')){
  const controls=$('explore'),catalogue=controls.parentElement
  // Mélange de Fisher-Yates une fois par chargement, avant tout filtrage.
  const shelf=catalogue.querySelector(':scope > .shelf')
