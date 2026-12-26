@@ -127,8 +127,6 @@ if($('explore')){
      const text=normalize(item.textContent+' '+item.dataset.search)
      item.hidden=(!!axis.value && item.dataset.axis!==axis.value)||words.some(w=>!text.includes(w))
    }
-   const more=catalogue.querySelector('section')
-   if(more)more.hidden=!more.querySelector('.entry:not([hidden])')
    catalogue.querySelector('[role=status]').hidden=entries.some(item=>!item.hidden)
  }
  controls.hidden=false
