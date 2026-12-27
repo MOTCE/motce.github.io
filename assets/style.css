@@ -253,3 +253,9 @@ h2.pt{margin:7px 0 10px;font-size:22px;line-height:1.22;letter-spacing:-.02em}
 .network .joint a{display:grid;grid-template-columns:4ch minmax(0,1fr);gap:20px;border-top:1px solid var(--rule);padding:12px 0;line-height:1.5;overflow-wrap:anywhere}
 .network .joint b{font-variant-numeric:tabular-nums}
 @media(max-width:760px){.network .joint summary{margin-left:0}.network .joint a{gap:14px}}
+.copy-bib{margin-top:12px;padding:10px 15px;color:var(--ink);background:var(--bg);border:1px solid currentColor;font-size:14px;font-weight:650}
+.bib-feedback:empty{display:none}
+.bib-feedback:not(:empty):not(.bib-sr){display:block;width:100%;font-size:14px}
+.bib-manual{display:block;width:100%;min-height:120px}
+.bib-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+details pre,dialog pre{overflow-wrap:anywhere}

@@ -2,6 +2,56 @@ const menu=document.querySelector('.menu'),nav=document.querySelector('nav')
 function toggle(open){menu.setAttribute('aria-expanded',open);nav.classList.toggle('open',open)}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))
 const $=id=>document.getElementById(id)
+const copyText=(fr,en)=>document.documentElement.lang==='fr'?fr:en
+function bindCopy(button,getBib){
+ button.hidden=false
+ const feedback=document.createElement('span')
+ feedback.setAttribute('role','status')
+ feedback.className='bib-feedback'
+ button.after(feedback)
+ let timer
+ button.onclick=async()=>{
+  feedback.classList.remove('bib-sr')
+  const value=getBib()
+  if(!value)return
+  const label=button.dataset.original||button.textContent
+  let ok=false
+  try{await navigator.clipboard.writeText(value);ok=true}
+  catch{
+   const area=document.createElement('textarea')
+   area.value=value
+   area.readOnly=true
+   area.className='bib-manual'
+   area.setAttribute('aria-label','BibTeX')
+   feedback.replaceChildren(area)
+   area.focus({preventScroll:true})
+   area.select()
+   try{ok=document.execCommand('copy')}catch{}
+   if(!ok){
+    clearTimeout(timer)
+    feedback.prepend(copyText('Copie automatique impossible. Copiez le texte sélectionné.','Automatic copy failed. Copy the selected text.'))
+    return
+   }
+   button.focus({preventScroll:true})
+  }
+  clearTimeout(timer)
+  const done=copyText('Copié ✓','Copied ✓')
+  feedback.textContent=done
+  feedback.classList.add('bib-sr')
+  button.dataset.original=label
+  button.textContent=done
+  timer=setTimeout(()=>{
+   if(button.textContent===done)button.textContent=button.dataset.original
+   delete button.dataset.original
+   feedback.textContent=''
+   feedback.classList.remove('bib-sr')
+  },2200)
+ }
+}
+document.querySelectorAll('.copy-bib').forEach(button=>{
+ const code=button.parentElement.querySelector('pre')
+ bindCopy(button,()=>code.textContent)
+})
 if($('records')){
 const t=(a,b)=>document.documentElement.lang==='fr'?a:b, records=JSON.parse($('records').textContent),data=new Map(records.map(p=>[p.id,p])),selected=new Set(),form=document.querySelector('form'),rows=[...$('rows').children],modal=$('modal')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('-',' ')
@@ -37,7 +87,8 @@ function refresh(){
  $('only').textContent=only?t('Retour aux résultats','Back to results'):t('Voir la sélection','View selection')
  $('all').disabled=only||!visible.length
  $('notice').textContent=only?t('Sélection temporaire · Filtres suspendus','Temporary selection · Filters paused'):!visible.length?t('Aucun résultat. Modifiez les filtres.','No results. Adjust the filters.'):''
- for(const [id,label] of [['explore',t('Explorer avec mon IA','Explore with my AI')],['export','BibTeX ↓']]){
+ for(const [id,label] of [['explore',t('Explorer avec mon IA','Explore with my AI')],['export','BibTeX ↓'],['copy-all',t('Copier le BibTeX','Copy BibTeX')]]){
+ delete $(id).dataset.original
  $(id).textContent=label+' ('+(selected.size||visible.length)+')';$(id).disabled=!selected.size&&!visible.length
  }
 }
@@ -46,7 +97,7 @@ function change(){if(!selected.size)only=false;refresh()}
 for(const el of rows){
  const p=data.get(el.dataset.id)
  el.querySelector('input').onchange=e=>{if(e.target.checked)selected.add(p.id);else selected.delete(p.id);change()}
- el.querySelector('.cite').onclick=()=>{openPanel(t('Citation bibliographique','Bibliographic citation'));text('p',p.cite);text('pre',p.bib);action('BibTeX ↓',()=>download(p.id+'.bib',p.bib))}
+ el.querySelector('.cite').onclick=()=>{openPanel(t('Citation bibliographique','Bibliographic citation'));text('p',p.cite);const copy=text('button',t('Copier le BibTeX','Copy BibTeX'));copy.className='copy-bib';bindCopy(copy,()=>p.bib);text('pre',p.bib);action('BibTeX ↓',()=>download(p.id+'.bib',p.bib))}
 }
 function turn(step){page+=step;refresh();const bar=document.querySelector('.count');bar.focus();bar.scrollIntoView()}
 $('back').onclick=()=>turn(-1);$('next').onclick=()=>turn(1)
@@ -57,7 +108,9 @@ $('clear').onclick=()=>{selected.clear();change()}
 function download(name,value){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([value],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-$('export').onclick=()=>download('motce.bib',target().map(p=>p.bib).join('\n\n'))
+const selectedBib=()=>target().map(p=>p.bib).join('\n\n')
+bindCopy($('copy-all'),selectedBib)
+$('export').onclick=()=>download('motce.bib',selectedBib())
 $('share').onclick=()=>{
  openPanel(t('Partager une sélection temporaire','Share a temporary selection'))
  const local=location.protocol==='file:',u=new URL('publications/index.html',document.baseURI)
