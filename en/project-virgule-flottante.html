@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Floating-point arithmetic · Overview · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 projects"><a class="skip" href="#main">Skip to content</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Home</a><a  href="research.html">Research</a><a aria-current="page" href="projects.html">Projects</a><a  href="people.html">People</a><a  href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="fr" href="../fr/project-virgule-flottante.html">FR</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="wrap dossier" style="--tone:#ED1C24">
+     <a class="return" href="projects.html">← Projects</a><small>01 · Foundations of digital computing</small><h1>Floating-point arithmetic</h1>
+     <div class="chapters"><a href="project-virgule-flottante.html" aria-current="page">Overview</a><a href="project-virgule-flottante-papers.html" >Papers (9)</a><a href="project-virgule-flottante-theses.html" >Theses and dissertations (3)</a></div>
+     <div class="reading"><section><h2>Floating-point arithmetic on FPGAs, from SAF to CuFP</h2><p>Adding two floating-point numbers requires aligning their significands. In a dot product, this operation recurs at every level of the adder tree. How can we reduce the time spent shifting significands while controlling numerical precision and circuit size?</p><h3>The self-alignment format (SAF)</h3><p>With Jean Pierre David, we studied how to divide alignment work between the number representation and the adders. In SAF, the low-order exponent bits determine an initial shift of the extended significand. The adders then shift only by whole blocks of bits.</p><h3>From dot products to real-time simulation</h3><p>Federico Montaño’s paper details a hardware dot product unit that combines SAF with a fused datapath. Parallel multipliers feed an adder tree followed by an accumulator. The same approach has also been used to simulate power converters and high-voltage direct current links.</p><h3>CuFP and CuFPSAF for high-level synthesis</h3><p>With Fahimeh Hajizadeh and Jean Pierre David, we developed CuFP, a C++ library with configurable exponent and significand widths. Its CuFPSAF extension incorporates SAF. We compare latency and hardware resource use for vector sums, dot products and matrix–vector multiplication.</p>
+   
+   
+   </section><aside><h3>GitHub</h3><p><a href="https://github.com/FahimeHajizadeh/Custom-Float-HLS">FahimeHajizadeh/Custom-Float-HLS ↗</a></p>
+     <h3>Academic collaboration</h3><p><strong>Jean Pierre David</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/david-jean-pierre" aria-label="Profile · Jean Pierre David">Profile ↗</a> <a href="https://ca.linkedin.com/in/jean-pierre-david-00b13210" aria-label="LinkedIn · Jean Pierre David">LinkedIn ↗</a>
+   <a href="paper77.html" aria-label="Enhancing CuFP library with self-alignment technique">Joint paper →</a></p><p><strong>Jean Mahseredjian</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/mahseredjian-jean" aria-label="Profile · Jean Mahseredjian">Profile ↗</a> <a href="https://ca.linkedin.com/in/jean-mahseredjian-5a161486" aria-label="LinkedIn · Jean Mahseredjian">LinkedIn ↗</a>
+   <a href="paper9.html" aria-label="CPU/FPGA-based real-time simulation of a two-terminal MMC-HVDC system">Joint paper →</a></p>
+     
+     <h3>Industry and technology collaborations</h3><p><strong>Jean Bélanger</strong><br>OPAL-RT<br>
+    <a href="https://ca.linkedin.com/in/jean-b%C3%A9langer-20461b72" aria-label="LinkedIn · Jean Bélanger">LinkedIn ↗</a>
+   <a href="paper18.html" aria-label="Effective floating-point calculation engines intended for the FPGA-based HIL simulation">Joint paper →</a></p><p><strong>Sébastien Dennetière</strong><br>RTE · France<br>
+    <a href="https://fr.linkedin.com/in/s%C3%A9bastien-denneti%C3%A8re-3608b725" aria-label="LinkedIn · Sébastien Dennetière">LinkedIn ↗</a>
+   <a href="paper9.html" aria-label="CPU/FPGA-based real-time simulation of a two-terminal MMC-HVDC system">Joint paper →</a></p><p><strong>Hani Saad</strong><br>RTE · France<br>
+    <a href="https://fr.linkedin.com/in/hani-saad-ph-d-3730734" aria-label="LinkedIn · Hani Saad">LinkedIn ↗</a>
+   <a href="paper9.html" aria-label="CPU/FPGA-based real-time simulation of a two-terminal MMC-HVDC system">Joint paper →</a></p></aside></div></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Department of Computer Engineering and Software Engineering</div><a class="" href="contact.html">Join us <span aria-hidden="true">→</span></a></div></footer></body></html>
