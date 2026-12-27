@@ -1,0 +1,40 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foxtrot · Présentation · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/ui.js"></script><body class="C1 projects"><a class="skip" href="#main">Aller au contenu</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Accueil</a><a  href="research.html">Recherche</a><a aria-current="page" href="projects.html">Projets</a><a  href="people.html">Équipe</a><a  href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="en" href="../en/project-foxtrot.html">EN</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="wrap dossier" style="--tone:#00BDF2">
+     <a class="return" href="projects.html">← Projets</a><small>04 · Applications et intelligence</small><h1>Foxtrot</h1>
+     <div class="chapters"><a href="project-foxtrot.html" aria-current="page">Présentation</a><a href="project-foxtrot-papers.html" >Articles (2)</a></div>
+     <div class="reading"><section><h2>L’IA pour la rétro-ingénierie des fichiers de configuration des FPGA</h2><p>Un fichier de configuration, ou bitstream, indique à un FPGA quelles fonctions réaliser et comment les relier. Que peut-on déduire de cette suite de bits sur le circuit implanté ? Avec Alexandre Proulx, Nora Boulahia Cuppens et Frédéric Cuppens, nous étudions cette question à l’aide de l’apprentissage automatique.</p><h3>Foxtrot et l’apprentissage automatique</h3><p>Le premier article, présenté à PAINE en 2025, étudie comment l’apprentissage automatique peut simplifier l’analyse des relations entre les bits de configuration et les ressources matérielles d’un FPGA.</p><h3>Le routage vu comme un graphe</h3><p>Le second article, présenté à NEWCAS en 2026, porte sur les connexions entre les blocs du FPGA. Nous étudions comment les réseaux de neurones sur graphes (GNN) peuvent exploiter la structure de ces connexions pour identifier les ressources de routage.</p>
+   
+   
+   </section><aside>
+     <h3>Collaboration universitaire</h3><p><strong>Nora Boulahia Cuppens</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/boulahia-cuppens-nora" aria-label="Fiche · Nora Boulahia Cuppens">Fiche ↗</a> <a href="https://ca.linkedin.com/in/nora-cuppens/en" aria-label="LinkedIn · Nora Boulahia Cuppens">LinkedIn ↗</a>
+   <a href="paper71.html" aria-label="Reverse Engineering FPGA Routing Resources with Graph Neural Networks">Article commun →</a></p><p><strong>Frédéric Cuppens</strong><br>Polytechnique Montréal<br>
+   <a href="https://www.polymtl.ca/expertises/node/42647" aria-label="Fiche · Frédéric Cuppens">Fiche ↗</a> <a href="https://ca.linkedin.com/in/fr%C3%A9d%C3%A9ric-cuppens-787b6a145" aria-label="LinkedIn · Frédéric Cuppens">LinkedIn ↗</a>
+   <a href="paper71.html" aria-label="Reverse Engineering FPGA Routing Resources with Graph Neural Networks">Article commun →</a></p>
+     
+     </aside></div></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Département de génie informatique et de génie logiciel</div><a class="" href="contact.html">Rejoindre le laboratoire <span aria-hidden="true">→</span></a></div></footer></body></html>
