@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FPGA-Friendly Programmable Data Plane: A Transition from P4 Semantics to Pipeline Implementations via High-Level Synthesis Approaches · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css?v=types1"><script defer src="../assets/ui.js?v=bib2"></script><script defer src="../assets/splash.js"></script><body class="C1 publications"><a class="skip" href="#main">Skip to content</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Home</a><a  href="research.html">Research</a><a  href="projects.html">Projects</a><a  href="people.html">People</a><a aria-current="page" href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="fr" href="../fr/paper-poly-71101.html">FR</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="lead"><div class="wrap"><small><a class="" href="publications.html">← Publications</a> &nbsp; / &nbsp; 2025</small><h1><span lang="en">FPGA-Friendly Programmable Data Plane: A Transition from P4 Semantics to Pipeline Implementations via High-Level Synthesis Approaches</span></h1><p>Mostafa Abbasmollaei · Supervisor · Tarek Ould-Bachir</p></div></div><div class="wrap split"><section><h2>Reference</h2><p>Doctoral dissertation · 2025<br><em>Polytechnique Montréal</em></p><a class="more" href="https://publications.polymtl.ca/71101/">PolyPublie <span aria-hidden="true">↗</span></a><p>Computing architectures</p><details><summary>Cite in BibTeX</summary><button type="button" class="copy-bib" hidden>Copy BibTeX</button><pre>@phdthesis{poly-71101,
+  author = {Mostafa Abbasmollaei},
+  title = {{FPGA-Friendly Programmable Data Plane: A Transition from P4 Semantics to Pipeline Implementations via High-Level Synthesis Approaches}},
+  year = {2025},
+  school = {Polytechnique Montréal},
+  url = {https://publications.polymtl.ca/71101/}
+}</pre></details></section><aside><h2>Access</h2><a class="button" href="https://publications.polymtl.ca/71101/">PolyPublie <span aria-hidden="true">↗</span></a><p><a href="https://publications.polymtl.ca/71101/1/2025_MostafaAbbasmollaei.pdf">PDF · Open access ↗</a></p><p><a download href="../assets/-poly-71101.bib">BibTeX ↓</a></p><p><a href="https://scholar.google.com/scholar?q=%22FPGA-Friendly%20Programmable%20Data%20Plane%3A%20A%20Transition%20from%20P4%20Semantics%20to%20Pipeline%20Implementations%20via%20High-Level%20Synthesis%20Approaches%22">Search Google Scholar <span aria-hidden="true">↗</span></a></p><hr><strong>PRISME</strong><p>No representation available.</p></aside></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Department of Computer Engineering and Software Engineering</div><a class="" href="contact.html">Join us <span aria-hidden="true">→</span></a></div></footer></body></html>

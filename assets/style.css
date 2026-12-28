@@ -269,3 +269,16 @@ details pre,dialog pre{overflow-wrap:anywhere}
 .reading aside .joint summary{font-size:14px;padding:6px 0;line-height:1.45}
 .reading aside .joint a{gap:12px;margin:0;text-decoration:none}
 .reading aside .joint a:hover span,.reading aside .joint a:focus-visible span{text-decoration:underline}
+.library form>label{min-width:0}
+@media(min-width:1051px){
+ .library form{grid-template-columns:1.45fr 1.35fr .72fr 1fr .96fr auto;gap:14px}
+}
+@media(min-width:801px) and (max-width:1050px){
+ .library form{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .library form .filters{grid-row:auto}
+}
+@media(max-width:800px){
+ .library form .search,.library form label:has(select[name=type]){grid-column:1/-1}
+ .library form .filters{grid-column:1/-1}
+ .library form button[type=reset]{grid-column:2;grid-row:4;align-self:end;height:46px}
+}

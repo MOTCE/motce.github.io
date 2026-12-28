@@ -1,0 +1,33 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reconfigurable Programming of Data Plane Communication Networks on FPGA Platforms · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css?v=types1"><script defer src="../assets/ui.js?v=bib2"></script><script defer src="../assets/splash.js"></script><body class="C1 publications"><a class="skip" href="#main">Aller au contenu</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Accueil</a><a  href="research.html">Recherche</a><a  href="projects.html">Projets</a><a  href="people.html">Équipe</a><a aria-current="page" href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="en" href="../en/paper-poly-71350.html">EN</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="lead"><div class="wrap"><small><a class="" href="publications.html">← Publications</a> &nbsp; / &nbsp; 2025</small><h1><span lang="en">Reconfigurable Programming of Data Plane Communication Networks on FPGA Platforms</span></h1><p>Parisa Mashreghi-Moghadam · Direction · Tarek Ould-Bachir</p></div></div><div class="wrap split"><section><h2>Référence</h2><p>Thèse de doctorat · 2025<br><em>Polytechnique Montréal</em></p><a class="more" href="https://publications.polymtl.ca/71350/">PolyPublie <span aria-hidden="true">↗</span></a><p>Architectures de calcul</p><details><summary>Citer en BibTeX</summary><button type="button" class="copy-bib" hidden>Copier le BibTeX</button><pre>@phdthesis{poly-71350,
+  author = {Parisa Mashreghi-Moghadam},
+  title = {{Reconfigurable Programming of Data Plane Communication Networks on FPGA Platforms}},
+  year = {2025},
+  school = {Polytechnique Montréal},
+  url = {https://publications.polymtl.ca/71350/}
+}</pre></details></section><aside><h2>Accès</h2><a class="button" href="https://publications.polymtl.ca/71350/">PolyPublie <span aria-hidden="true">↗</span></a><p><a href="https://publications.polymtl.ca/71350/1/2025_ParisaMashreghiMoghadam.pdf">PDF · Libre accès ↗</a></p><p><a download href="../assets/-poly-71350.bib">BibTeX ↓</a></p><p><a href="https://scholar.google.com/scholar?q=%22Reconfigurable%20Programming%20of%20Data%20Plane%20Communication%20Networks%20on%20FPGA%20Platforms%22">Rechercher sur Google Scholar <span aria-hidden="true">↗</span></a></p><hr><strong>PRISME</strong><p>Aucune représentation disponible.</p></aside></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Département de génie informatique et de génie logiciel</div><a class="" href="contact.html">Rejoindre le laboratoire <span aria-hidden="true">→</span></a></div></footer></body></html>
