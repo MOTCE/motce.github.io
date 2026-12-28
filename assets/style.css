@@ -250,7 +250,7 @@ h2.pt{margin:7px 0 10px;font-size:22px;line-height:1.22;letter-spacing:-.02em}
 .network .joint summary{width:fit-content;margin-left:auto;padding:5px 0;cursor:pointer;font-size:15px;font-weight:650}
 .network .joint summary:hover{text-decoration:underline;text-underline-offset:4px}
 .network .joint[open] summary{margin-bottom:9px}
-.network .joint a{display:grid;grid-template-columns:4ch minmax(0,1fr);gap:20px;border-top:1px solid var(--rule);padding:12px 0;line-height:1.5;overflow-wrap:anywhere}
+.reading aside .joint a,.network .joint a{display:grid;grid-template-columns:4ch minmax(0,1fr);gap:20px;border-top:1px solid var(--rule);padding:12px 0;line-height:1.5;overflow-wrap:anywhere}
 .network .joint b{font-variant-numeric:tabular-nums}
 @media(max-width:760px){.network .joint summary{margin-left:0}.network .joint a{gap:14px}}
 .copy-bib{margin-top:12px;padding:10px 15px;color:var(--ink);background:var(--bg);border:1px solid currentColor;font-size:14px;font-weight:650}
@@ -263,3 +263,9 @@ details pre,dialog pre{overflow-wrap:anywhere}
 .cube-replay:focus-visible{outline:3px solid #006084;outline-offset:2px}
 .cube-brand .brand-home{display:flex;align-items:center;gap:inherit}
 @media(max-width:680px){.cube-replay{padding:8px;margin:-8px}}
+
+.reading aside{min-width:0}
+.reading aside .joint{margin:-20px 0 22px}
+.reading aside .joint summary{font-size:14px;padding:6px 0;line-height:1.45}
+.reading aside .joint a{gap:12px;margin:0;text-decoration:none}
+.reading aside .joint a:hover span,.reading aside .joint a:focus-visible span{text-decoration:underline}
