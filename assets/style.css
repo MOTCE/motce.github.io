@@ -259,3 +259,7 @@ h2.pt{margin:7px 0 10px;font-size:22px;line-height:1.22;letter-spacing:-.02em}
 .bib-manual{display:block;width:100%;min-height:120px}
 .bib-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 details pre,dialog pre{overflow-wrap:anywhere}
+.cube-replay{padding:4px;margin:-4px;line-height:0}
+.cube-replay:focus-visible{outline:3px solid #006084;outline-offset:2px}
+.cube-brand .brand-home{display:flex;align-items:center;gap:inherit}
+@media(max-width:680px){.cube-replay{padding:8px;margin:-8px}}
