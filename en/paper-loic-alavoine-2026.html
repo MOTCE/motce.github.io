@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Modélisation dans le domaine temporel du comportement électrique de câbles multiconducteurs courts (harnais) utilisés en aéronautique · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css?v=team1"><script defer src="../assets/ui.js?v=bib2"></script><script defer src="../assets/splash.js"></script><body class="C1 publications"><a class="skip" href="#main">Skip to content</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Home</a><a  href="research.html">Research</a><a  href="projects.html">Projects</a><a  href="people.html">People</a><a aria-current="page" href="publications.html">Publications</a><a  href="contact.html">Contact</a></nav><a class="lang" hreflang="fr" href="../fr/paper-loic-alavoine-2026.html">FR</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><article class="degree-page"><div class="lead"><div class="wrap"><small><a class="" href="publications.html">← Publications</a> · Doctoral dissertation · 2026</small><h1><span lang="fr">Modélisation dans le domaine temporel du comportement électrique de câbles multiconducteurs courts (harnais) utilisés en aéronautique</span></h1><p>Loïc Alavoine · Co-supervisor · Tarek Ould-Bachir · Polytechnique Montréal</p></div></div>
+ <div class="wrap"><div class="degree-links"><a class="button" href="../assets/loic-alavoine-2026.pdf">PDF <span aria-hidden="true">↗</span></a><a download href="../assets/-loic-alavoine-2026.bib">BibTeX ↓</a><a href="https://scholar.google.com/scholar?q=%22Mod%C3%A9lisation%20dans%20le%20domaine%20temporel%20du%20comportement%20%C3%A9lectrique%20de%20c%C3%A2bles%20multiconducteurs%20courts%20(harnais)%20utilis%C3%A9s%20en%20a%C3%A9ronautique%22">Search Google Scholar <span aria-hidden="true">↗</span></a></div><details><summary>Cite in BibTeX</summary><button type="button" class="copy-bib" hidden>Copy BibTeX</button><pre>@phdthesis{loic-alavoine-2026,
+  author = {Loïc Alavoine},
+  title = {{Modélisation dans le domaine temporel du comportement électrique de câbles multiconducteurs courts (harnais) utilisés en aéronautique}},
+  year = {2026},
+  school = {Polytechnique Montréal},
+  url = {https://motce.github.io/assets/loic-alavoine-2026.pdf}
+}</pre></details><section class="thesis-summary"><h2>Abstract</h2>
+ 
+ <p>Modern transportation systems, particularly in the aeronautical domain, rely on dense multiconductor harnesses that simultaneously ensure power distribution, data transmission, and control functions. The electromagnetic behaviour of these harnesses, which is strongly coupled to the surrounding structure, directly affects electromagnetic compatibility (EMC), signal integrity, and the overall reliability of the system. Accurately modelling this behaviour is a major industrial challenge, especially given the increasing density of onboard wiring.</p><p>This thesis proposes a complete and systematic methodology for the passive macromodelling multiconductor harnesses, enabling the characterization of their electromagnetic behaviour from frequency-domain data obtained through simulations or experimental measurements, with a view to direct integration into time-domain simulation environments such as Matlab/Simulink.</p><p>The first contribution addresses the construction of frequency-dependent network equivalents (FDNEs) for electrically short harnesses. The approach relies on a rational approximation of the admittance matrix using the RKFit algorithm, followed by a state-space realization. An original correction procedure is developed to enforce positive resistances and passivity, both of which are essential conditions for numerical stability in time-domain simulations. The validity of this approach is demonstrated through experimental comparison in the transient regime on a 180-meters section of the E3034S cable, across three distinct termination configurations.</p><p>The second contribution concerns the automated determination of the number of poles required for the rational approximation. Building on the series expansion of the admittance matrix derived from the Sturm-Liouville equations and the dyadic Green’s function, an explicit analytical relationship is established between the number of conductors, the number of observed frequency-domain modes, and the minimum approximation order. This initial estimate, embedded in a decision tree coupled with the RKFit algorithm, yields the pole count in very few iterations, significantly reducing computation time compared to classical empirical approaches.</p><p>The third contribution introduces a new experimental protocol for extracting the impedance matrix of multiconductor transmission lines using an impedance analyzer. Based on an original measurement configuration that avoids simultaneous connection to both ends of the line, this protocol eliminates the frequency-domain discontinuities inherent in existing methods, reduces by half the number of required measurements. Its validity is established through comparison with the reference protocol of Agrawal on the E3034S cable.</p><p>Taken together, these contributions form a coherent, physically grounded modelling chain that is directly applicable to advanced EMC analyses of harnesses in an industrial context.</p></section></div></article></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Department of Computer Engineering and Software Engineering</div><a class="" href="contact.html">Join us <span aria-hidden="true">→</span></a></div></footer></body></html>
