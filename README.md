@@ -1,5 +1,5 @@
 # MOTCE
 
-[Français](https://motce.github.io/fr/) · [English](https://motce.github.io/en/)
+[Français](https://motce.ca/fr/) · [English](https://motce.ca/en/)
 
 Site généré automatiquement. Les modifications directes seront remplacées.
