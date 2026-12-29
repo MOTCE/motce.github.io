@@ -110,6 +110,7 @@ dialog{width:min(590px,94vw);color:var(--ink);background:var(--bg);border:none;p
 .bio h2{margin-top:34px}.bio aside p{font-size:14px;margin:14px 0}.bio aside h2:first-child{margin-top:0}
 @media(max-width:1080px){.A .filters>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.library form,.filters>div,.A .filters>div{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-row:auto}.library form button{grid-column:1/-1;text-align:right}.year input{display:inline-block;vertical-align:middle;margin-right:10px}.count,#tray,.sub .wrap{font-size:13px;gap:7px 15px}.count button,#tray button,.actions button{min-height:36px}.count strong{width:100%}.sub .wrap{padding:12px 0}dialog{padding:18px}.actions{align-items:center}}
+@font-face{font-family:Inter;src:url(sans.ttf);font-weight:100 900;font-display:swap}
 @font-face{font-family:Cond;src:url(cond.ttf)}
 body{--ink:#161719;--muted:#45484c;--accent:#153e53;--rule:#c6cacc;--tint:#f5f6f6;--title:S,Arial,sans-serif;--label:S,Arial,sans-serif}
 :focus-visible{outline:3px solid #143697;outline-offset:4px;box-shadow:0 0 0 4px white}
@@ -129,7 +130,9 @@ h2.pt{margin:7px 0 10px;font-size:22px;line-height:1.22;letter-spacing:-.02em}
 .C1{--title:Cond,S,sans-serif;--accent:#141516;--ink:#0e1011}
 .C1 header:before{content:"";display:block;height:7px;background:linear-gradient(to right,#ED1C24 0 25%,#F15A22 25% 50%,#25B34B 50% 75%,#00BDF2 75%)}
 .C1 .brand svg{color:#ED1C24}.C1 .top{background:#f6f6f5}.C1 nav [aria-current]{border-color:#ed1c24;border-width:3px}
-.C1 h1,.C1 h2,.C1 .axis h3{font-weight:400;text-transform:uppercase;letter-spacing:-.015em}
+.C1 h3{font:650 clamp(19px,1.7vw,22px)/1.35 Inter,Arial,sans-serif;letter-spacing:normal}
+.C1 .year{font:600 18px/1.4 Inter,Arial,sans-serif}
+.C1 h1,.C1 h2{font-weight:400;text-transform:uppercase;letter-spacing:-.015em}
 .C1 .hero h1{font-size:clamp(52px,5.6vw,83px);line-height:.97}
 .C1 h2{font-size:35px}.C1 .feature h3,.C1 .pt,.C1.publications:has(details summary+pre) h1{font:650 23px/1.25 S;letter-spacing:-.03em;text-transform:none}.C1 .feature h3{font-size:28px}.C1.publications:has(details summary+pre) h1{font-size:38px}
 .C1 .axis small{color:var(--ink);border-left:5px solid #ED1C24;padding:4px 0 0 9px}.C1 .axis:nth-of-type(2) small{border-color:#F15A22}.C1 .axis:nth-of-type(3) small{border-color:#25B34B}.C1 .axis:nth-of-type(4) small{border-color:#00BDF2}
