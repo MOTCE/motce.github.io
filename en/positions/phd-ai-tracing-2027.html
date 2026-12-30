@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><base href="../"><link rel="canonical" href="https://motce.ca/en/positions/phd-ai-tracing-2027.html"><meta property="og:url" content="https://motce.ca/en/positions/phd-ai-tracing-2027.html"><meta property="og:type" content="website"><meta property="og:title" content="PhD in AI for hardware probe placement and execution tracing · MOTCE"><meta name="description" content="Summer or Fall 2027 · Polytechnique Montréal · Ciena — Funding available for four years of PhD study"><meta property="og:description" content="Summer or Fall 2027 · Polytechnique Montréal · Ciena — Funding available for four years of PhD study"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PhD in AI for hardware probe placement and execution tracing · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css?v=jobs1"><script defer src="../assets/ui.js?v=bib2"></script><script defer src="../assets/splash.js"></script><body class="C1 contact"><a class="skip" href="positions/phd-ai-tracing-2027.html#main">Skip to content</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Home</a><a  href="research.html">Research</a><a  href="projects.html">Projects</a><a  href="people.html">People</a><a  href="publications.html">Publications</a><a aria-current="page" href="contact.html">Contact</a></nav><a class="lang" hreflang="fr" href="../fr/positions/phd-ai-tracing-2027.html">FR</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="lead vacancy"><div class="wrap"><small><span class="opening">Open position</span></small><h1>PhD in AI for hardware probe placement and execution tracing</h1><p>Summer or Fall 2027 · Polytechnique Montréal · Ciena<br><strong>Funding available for four years of PhD study</strong></p></div></div><div class="wrap split vacancy"><article><p>A packet reaches an FPGA late. Did it wait in a CPU queue, stall during a memory transfer, or encounter backpressure in the accelerator? If you could instrument only a handful of signals, which would you choose to tell these explanations apart?</p>
+<p>MOTCE is recruiting one PhD student at Polytechnique Montréal to investigate this question in collaboration with Ciena. The goal is to use AI to place as few hardware probes as possible while preserving the evidence needed to explain execution across CPUs, FPGAs and ASICs.</p>
+<h2>What you will investigate</h2>
+<ul><li>Identify candidate signals and events at hardware and software boundaries. Determine which observations provide complementary information and which are redundant.</li><li>Develop learning and optimization methods to select probe locations under constraints on logic resources, trace bandwidth and storage.</li><li>Test whether the selected traces let an engineer reconstruct the sequence of events and distinguish competing explanations for a slowdown. Compare your method with manual instrumentation across different workloads.</li></ul>
+<h2>Who should apply</h2>
+<p>We welcome applicants with a background in computer engineering, electrical engineering, computer science or a related field. We are particularly interested in candidates who bring experience in one of the following areas and want to learn the others.</p>
+<ul><li>Digital hardware and computer architecture. You might have designed an RTL module, implemented a system on an FPGA or analyzed a memory interface.</li><li>Embedded systems and performance analysis. You might have used Linux tracing, profiled a concurrent program or investigated a timing issue in C or C++.</li><li>Machine learning and optimization. You might have used Python to select informative features, model sequences or solve a constrained optimization problem.</li></ul>
+<p>Tell us about a technical decision you made, the alternatives you considered and how you tested your choice. A course project, internship or research project is a good example. Prior publications are welcome but optional.</p>
+<h2>Doctoral funding and entry routes</h2>
+<p>Funding is available for four years of doctoral study. The amount and terms will be confirmed individually. This opening is for a doctoral research project.</p>
+<p>If you hold a bachelor’s degree and have a strong academic record, we also welcome inquiries about Polytechnique Montréal’s integrated master’s–PhD pathway (MDI). You would initially register in a research master’s program and work on a doctoral-scale project from the outset. Progression to the PhD requires passing a qualifying examination and meeting program requirements.</p>
+<p>Availability of this pathway for the 2027 intake and funding during the initial master’s terms remain to be confirmed. The four years of doctoral funding apply to the PhD stage. We are not recruiting for a stand-alone master’s degree through this posting. Polytechnique Montréal makes formal admission decisions.</p></article>
+   <aside><h2>How to apply</h2>
+   <p>Tell us your preferred start term and entry route. Briefly describe your contribution to a relevant project.</p>
+   <p>Attach your CV (including projects and any publications) and a recent transcript as PDFs. No recommendation letters are needed at this stage.</p>
+   <a class="button" href="mailto:apply@motce.ca?subject=PhD%202027%20%E2%80%94%20AI%20and%20tracing">apply@motce.ca ↗</a>
+   <p>Subject — PhD 2027 — AI and tracing</p>
+   <h3>Supervisor</h3><a class="more" href="tarek.html">Tarek Ould-Bachir <span aria-hidden="true">→</span></a>
+   <p><a class="more" href="project-tracage.html">Research project <span aria-hidden="true">→</span></a></p><p><a class="more" href="project-tracage-papers.html">Related publications <span aria-hidden="true">→</span></a></p><p><a class="more" href="project-tracage-theses.html">Theses and dissertations <span aria-hidden="true">→</span></a></p></aside></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Department of Computer Engineering and Software Engineering</div><a class="" href="contact.html">Join us <span aria-hidden="true">→</span></a></div></footer></body></html>

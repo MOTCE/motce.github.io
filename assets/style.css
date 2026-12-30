@@ -328,3 +328,14 @@ body.publications .degree-page .lead h1{font:650 clamp(23px,2.5vw,36px)/1.2 S,sa
 .profile-about{grid-column:1/-1}
 .profile-intro .links{gap:12px 20px;font-size:14px}
 }
+
+/* Recruitment */
+.opening{display:inline-block;border-left:4px solid #25B34B;padding-left:12px;color:#124f2a}
+a.opening{margin:14px 0;line-height:1.55}
+.C1 .vacancy h1{font:650 clamp(28px,3.4vw,48px)/1.16 Inter,Arial,sans-serif;letter-spacing:-.025em;text-transform:none;margin:16px 0}
+.vacancy article h2{margin:34px 0 16px}
+.vacancy li{margin-bottom:14px}
+.vacancy ul{padding-left:1.25em}
+.vacancy-item h3 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.vacancy-item+.vacancy-item{border-top:1px solid var(--rule);padding-top:20px}
+@media(max-width:800px){.vacancy aside{border:0;border-top:1px solid var(--rule);padding:24px 0 0}}

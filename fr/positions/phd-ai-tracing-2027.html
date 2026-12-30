@@ -1,0 +1,45 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><base href="../"><link rel="canonical" href="https://motce.ca/fr/positions/phd-ai-tracing-2027.html"><meta property="og:url" content="https://motce.ca/fr/positions/phd-ai-tracing-2027.html"><meta property="og:type" content="website"><meta property="og:title" content="Doctorat en IA pour le placement de sondes matérielles et le traçage d’exécution · MOTCE"><meta name="description" content="Été ou automne 2027 · Polytechnique Montréal · Ciena — Financement disponible pour quatre ans de doctorat"><meta property="og:description" content="Été ou automne 2027 · Polytechnique Montréal · Ciena — Financement disponible pour quatre ans de doctorat"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Doctorat en IA pour le placement de sondes matérielles et le traçage d’exécution · MOTCE</title><link rel="icon" type="image/png" sizes="64x64" href="../assets/cube-D-poly.png"><script data-assets="../assets/">// Seul le bandeau varie selon l’onglet. Le favicon reste multicolore.
+(() => {
+function motceCube() {
+  const colors = ['ED1C24','F15A22','25B34B','00BDF2','poly']
+  const standard = 'D-poly'
+  const alternatives = colors.flatMap(color => ['D-'+color,'E-'+color]).filter(id => id !== standard)
+  const rare = colors.map(color => 'C-'+color)
+  const key = 'motce.c1.cube.v1'
+  try {
+    const saved = sessionStorage.getItem(key)
+    if ([standard,...alternatives,...rare].includes(saved)) return saved
+  } catch {}
+  const roll = Math.random()
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const id = roll < .70 ? standard : roll < .95 ? pick(alternatives) : pick(rare)
+  try { sessionStorage.setItem(key,id) } catch {}
+  return id
+}
+
+const assets = document.currentScript.dataset.assets
+const cube = assets + 'cube-' + motceCube()
+document.documentElement.dataset.cube = cube + '.svg'
+})()
+</script><link rel="stylesheet" href="../assets/style.css?v=jobs1"><script defer src="../assets/ui.js?v=bib2"></script><script defer src="../assets/splash.js"></script><body class="C1 contact"><a class="skip" href="positions/phd-ai-tracing-2027.html#main">Aller au contenu</a>
+<header><div class="top"><div class="wrap flex"><a href="https://www.polymtl.ca/">Polytechnique Montréal <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap bar"><a class="brand cube-brand" href="index.html"><img alt="" src="../assets/cube-D-poly.svg" width="36" height="36">MOTCE</a><nav id="nav"><a  href="index.html">Accueil</a><a  href="research.html">Recherche</a><a  href="projects.html">Projets</a><a  href="people.html">Équipe</a><a  href="publications.html">Publications</a><a aria-current="page" href="contact.html">Contact</a></nav><a class="lang" hreflang="en" href="../en/positions/phd-ai-tracing-2027.html">EN</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button></div></header>
+<main id="main"><div class="lead vacancy"><div class="wrap"><small><span class="opening">Poste ouvert</span></small><h1>Doctorat en IA pour le placement de sondes matérielles et le traçage d’exécution</h1><p>Été ou automne 2027 · Polytechnique Montréal · Ciena<br><strong>Financement disponible pour quatre ans de doctorat</strong></p></div></div><div class="wrap split vacancy"><article><p>Un paquet arrive en retard sur un FPGA. A-t-il attendu dans une file du processeur ? Le transfert mémoire a-t-il ralenti ? L’accélérateur était-il incapable de recevoir de nouvelles données ? Si vous ne pouviez observer que quelques signaux, lesquels choisiriez-vous pour départager ces hypothèses ?</p>
+<p>Le laboratoire MOTCE de Polytechnique Montréal recrute une personne au doctorat pour étudier cette question en collaboration avec Ciena. L’objectif est d’utiliser l’IA pour placer le moins de sondes matérielles possible tout en conservant les indices nécessaires pour expliquer l’exécution d’une application sur des processeurs (CPU), des FPGA et des circuits spécialisés (ASIC).</p>
+<h2>Questions de recherche</h2>
+<ul><li>Repérer les signaux et les événements utiles aux interfaces entre matériel et logiciel. Quelles observations se complètent et lesquelles sont redondantes ?</li><li>Développer des méthodes d’apprentissage et d’optimisation pour choisir où placer les sondes en tenant compte des ressources logiques, de la bande passante et de la capacité de stockage.</li><li>Vérifier si les traces permettent de reconstituer la séquence des événements et de distinguer plusieurs causes possibles d’un ralentissement. Comparer la méthode à un placement manuel des sondes pour différentes charges de travail.</li></ul>
+<h2>Profil recherché</h2>
+<p>Vous avez une formation en génie informatique, en génie électrique, en informatique ou dans une discipline connexe. Nous aimerions rencontrer des personnes qui ont de l’expérience dans l’un des domaines suivants et qui souhaitent en explorer d’autres.</p>
+<ul><li>Conception numérique et architecture des ordinateurs. Vous avez par exemple conçu un module RTL, implanté un système sur FPGA ou analysé une interface mémoire.</li><li>Systèmes embarqués et analyse de performance. Vous avez utilisé des outils de traçage sous Linux, profilé un programme concurrent ou étudié un problème de synchronisation en C ou en C++.</li><li>Apprentissage automatique et optimisation. Vous avez utilisé Python pour sélectionner des variables pertinentes, modéliser des séquences ou résoudre un problème d’optimisation sous contraintes.</li></ul>
+<p>Décrivez un choix technique que vous avez fait, les solutions envisagées et la façon dont vous avez validé votre choix. Un projet de cours, un stage ou des travaux de recherche peuvent servir d’exemple. Les publications sont un atout, sans être exigées.</p>
+<h2>Financement et cheminements possibles</h2>
+<p>Un financement est disponible pour quatre années de doctorat. Le montant et les modalités seront confirmés individuellement. L’offre porte sur un projet de recherche doctoral.</p>
+<p>Vous détenez un baccalauréat et avez un excellent dossier universitaire ? Nous pouvons aussi discuter du cheminement maîtrise-doctorat intégré (MDI) de Polytechnique Montréal. Vous vous inscririez d’abord à la maîtrise recherche tout en entreprenant dès le départ un projet de portée doctorale. Le passage au doctorat exige la réussite d’un examen de qualification et le respect des exigences du programme.</p>
+<p>L’accès à ce cheminement pour la cohorte de 2027 et le financement des premières sessions de maîtrise restent à confirmer. Les quatre années de financement concernent la phase doctorale. Cette offre ne vise pas une maîtrise autonome. La décision officielle d’admission relève de Polytechnique Montréal.</p></article>
+   <aside><h2>Comment postuler</h2>
+   <p>Indiquez la session et le cheminement souhaités. Décrivez brièvement votre contribution à un projet pertinent.</p>
+   <p>Joignez votre CV (projets et publications, le cas échéant) et un relevé de notes récent en PDF. Aucune lettre de recommandation à cette étape.</p>
+   <a class="button" href="mailto:apply@motce.ca?subject=Doctorat%202027%20%E2%80%94%20IA%20et%20tra%C3%A7age">apply@motce.ca ↗</a>
+   <p>Objet — Doctorat 2027 — IA et traçage</p>
+   <h3>Direction de recherche</h3><a class="more" href="tarek.html">Tarek Ould-Bachir <span aria-hidden="true">→</span></a>
+   <p><a class="more" href="project-tracage.html">Projet de recherche <span aria-hidden="true">→</span></a></p><p><a class="more" href="project-tracage-papers.html">Publications du projet <span aria-hidden="true">→</span></a></p><p><a class="more" href="project-tracage-theses.html">Mémoires et thèses <span aria-hidden="true">→</span></a></p></aside></div></main><footer><div class="wrap flex"><div><strong>MOTCE · Polytechnique Montréal</strong><br>Département de génie informatique et de génie logiciel</div><a class="" href="contact.html">Rejoindre le laboratoire <span aria-hidden="true">→</span></a></div></footer></body></html>
