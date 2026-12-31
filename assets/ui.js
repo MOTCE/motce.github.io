@@ -87,7 +87,7 @@ function refresh(){
  $('only').textContent=only?t('Retour aux résultats','Back to results'):t('Voir la sélection','View selection')
  $('all').disabled=only||!visible.length
  $('notice').textContent=only?t('Sélection temporaire · Filtres suspendus','Temporary selection · Filters paused'):!visible.length?t('Aucun résultat. Modifiez les filtres.','No results. Adjust the filters.'):''
- for(const [id,label] of [['explore',t('Explorer avec mon IA','Explore with my AI')],['export','BibTeX ↓'],['copy-all',t('Copier le BibTeX','Copy BibTeX')]]){
+ for(const [id,label] of [['export','BibTeX ↓'],['copy-all',t('Copier le BibTeX','Copy BibTeX')]]){
  delete $(id).dataset.original
  $(id).textContent=label+' ('+(selected.size||visible.length)+')';$(id).disabled=!selected.size&&!visible.length
  }
@@ -127,21 +127,6 @@ function restore(){
  refresh()
 }
 window.onhashchange=restore;restore()
-$('explore').onclick=()=>{
- const items=target()
- openPanel(t('Explorer avec mon assistant IA','Explore with my AI assistant'))
- text('small',items.length+' publications · '+t('Références uniquement','References only'))
- text('p',t('Aucun objet PRISME disponible. Les notices ne suffisent pas pour comparer les résultats. Aucun fichier ou message ne sera transmis à une IA.','No PRISME object available. References alone cannot support a comparison of results. No files or messages are sent to AI.'))
- const sel=text('select','');sel.setAttribute('aria-label',t('Objectif','Goal'))
- t(['Synthèse','Comparer les méthodes','Évolution du thème','Limites communes','Résultats expérimentaux','Présentation pédagogique','Revue ciblée','Questions ouvertes'],['Synthesis','Compare methods','Topic evolution','Common limitations','Experimental results','Teaching outline','Focused review','Open questions']).forEach(s=>sel.add(new Option(s,s)))
- const box=text('textarea','');box.setAttribute('aria-label',t('Consigne locale','Local prompt'))
- sel.onchange=()=>box.value=sel.value+t(' — Distingue les faits documentés des hypothèses. Cite les DOI et précise quels textes manquent. Ne déduis aucun résultat d’un titre.',' — Separate documented facts from hypotheses. Cite DOIs and identify missing texts. Never infer results from titles.')
- sel.onchange()
- const context=()=>({format:'motce-references-v1',scope:'metadata-only',prompt:box.value,records:items.map(({id,title,authors,year,venue,doi,cite})=>({id,title,authors,year,venue,doi,cite}))})
- text('p',t('Téléchargez les références puis ouvrez-les dans votre assistant personnel.','Download the references and open them in your own assistant.'))
- action('Markdown ↓',()=>download('motce.md','# MOTCE · '+t('Références uniquement','References only')+'\n\n'+box.value+'\n\n'+items.map(p=>'- ['+p.id+'] '+p.cite).join('\n')))
- action('JSON ↓',()=>download('motce.json',JSON.stringify(context(),null,2)))
-}
 }
 document.onkeydown=e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}}
 
