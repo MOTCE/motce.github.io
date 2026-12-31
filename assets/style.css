@@ -253,7 +253,7 @@ h2.pt{margin:7px 0 10px;font-size:22px;line-height:1.22;letter-spacing:-.02em}
 .network .joint summary{width:fit-content;margin-left:auto;padding:5px 0;cursor:pointer;font-size:15px;font-weight:650}
 .network .joint summary:hover{text-decoration:underline;text-underline-offset:4px}
 .network .joint[open] summary{margin-bottom:9px}
-.reading aside .joint a,.network .joint a{display:grid;grid-template-columns:4ch minmax(0,1fr);gap:20px;border-top:1px solid var(--rule);padding:12px 0;line-height:1.5;overflow-wrap:anywhere}
+.reading aside .joint a,.network .joint a,.students .joint a{display:grid;grid-template-columns:4ch minmax(0,1fr);gap:20px;border-top:1px solid var(--rule);padding:12px 0;line-height:1.5;overflow-wrap:anywhere}
 .network .joint b{font-variant-numeric:tabular-nums}
 @media(max-width:760px){.network .joint summary{margin-left:0}.network .joint a{gap:14px}}
 .copy-bib{margin-top:12px;padding:10px 15px;color:var(--ink);background:var(--bg);border:1px solid currentColor;font-size:14px;font-weight:650}
@@ -293,6 +293,11 @@ details pre,dialog pre{overflow-wrap:anywhere}
 .student-name{display:flex;gap:12px;align-items:baseline;justify-content:space-between}
 .student-name span,.student-links{color:var(--muted);font-size:14px}
 .student-links{display:flex;gap:18px;margin-top:5px;font-weight:600}
+.students .joint{margin-top:5px;font-size:15px}
+.students .joint summary{cursor:pointer;font-weight:650;padding:5px 0;width:fit-content}
+.students .joint summary:hover{text-decoration:underline}
+.students .joint a{text-decoration:none;gap:14px}
+.students .joint a:hover span,.students .joint a:focus-visible span{text-decoration:underline}
 .students a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:720px){.students li{grid-template-columns:1fr;gap:5px}.students h3{font-size:17px}.student-links a{padding:6px 0}}
 
